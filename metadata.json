@@ -1,0 +1,6 @@
+{
+  "name": "FieldNode",
+  "description": "Mobile-first irrigation pump monitoring demo for farms in Morocco's Oriental region, displaying synthetic sensor telemetry on a map, unit detail charts, and an admin signal log in FR, AR (RTL), and Darija.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

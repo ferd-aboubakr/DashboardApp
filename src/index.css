@@ -1,0 +1,157 @@
+@import "tailwindcss";
+
+@theme {
+  --color-fn-bg: #0f2e22;
+  --color-fn-card: #17392b;
+  --color-fn-ink: #f5f0e6;
+  --color-fn-muted: #b9c4b4;
+  --color-fn-ok: #7bc47f;
+  --color-fn-warn: #e8b93e;
+  --color-fn-bad: #e4572e;
+  --color-fn-line: #2c5241;
+  --font-sans: "Plus Jakarta Sans", "IBM Plex Sans Arabic", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  color-scheme: dark;
+  --fn-bg: #0f2e22;
+  --fn-card: #17392b;
+  --fn-ink: #f5f0e6;
+  --fn-muted: #b9c4b4;
+  --fn-ok: #7bc47f;
+  --fn-warn: #e8b93e;
+  --fn-bad: #e4572e;
+  --fn-line: #2c5241;
+}
+
+html,
+body {
+  background-color: var(--fn-bg);
+  color: var(--fn-ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+html[dir="rtl"] body {
+  font-family: "IBM Plex Sans Arabic", "Plus Jakarta Sans", system-ui, sans-serif;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* FieldNode custom Leaflet marker & popup overrides */
+.fn-map-container .leaflet-container {
+  background-color: #0b2219;
+  font-family: var(--font-sans);
+  font-size: 16px;
+}
+
+.fn-marker-wrap {
+  background: transparent;
+  border: none;
+}
+
+.fn-marker-dot {
+  position: relative;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  border: 3px solid #f5f0e6;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fn-marker-pulse::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 9999px;
+  border: 3px solid #e4572e;
+  opacity: 0.9;
+  animation: fn-pulse-ring 1.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes fn-pulse-ring {
+  0% {
+    transform: scale(0.75);
+    opacity: 0.95;
+  }
+  100% {
+    transform: scale(1.75);
+    opacity: 0;
+  }
+}
+
+.fn-user-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background-color: #3b82f6;
+  border: 3px solid #f5f0e6;
+  box-shadow: 0 0 0 6px rgba(59, 130, 246, 0.28), 0 2px 8px rgba(0, 0, 0, 0.45);
+}
+
+.leaflet-popup-content-wrapper {
+  background-color: #17392b !important;
+  color: #f5f0e6 !important;
+  border: 1px solid #2c5241 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45) !important;
+}
+
+.leaflet-popup-tip {
+  background-color: #17392b !important;
+  border: 1px solid #2c5241 !important;
+}
+
+.leaflet-popup-close-button {
+  color: #b9c4b4 !important;
+  font-size: 22px !important;
+  padding: 6px 10px 0 0 !important;
+}
+
+.leaflet-popup-close-button:hover {
+  color: #f5f0e6 !important;
+}
+
+.leaflet-control-zoom a {
+  background-color: #17392b !important;
+  color: #f5f0e6 !important;
+  border-color: #2c5241 !important;
+  width: 44px !important;
+  height: 44px !important;
+  line-height: 44px !important;
+  font-size: 20px !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #214a39 !important;
+}
+
+.leaflet-control-attribution {
+  background-color: rgba(15, 46, 34, 0.85) !important;
+  color: #b9c4b4 !important;
+  font-size: 11px !important;
+}
+
+.leaflet-control-attribution a {
+  color: #f5f0e6 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fn-marker-pulse::before {
+    animation: none;
+  }
+}
+
+/* Safe area padding for fixed bottom bar */
+.pb-safe {
+  padding-bottom: max(0.375rem, env(safe-area-inset-bottom));
+}
