@@ -44,21 +44,21 @@ const COPY = {
   fr: {
     title: 'Espace de simulation', subtitle: 'Créez une parcelle de démonstration, affectez une unité simulée et testez le parcours opérateur.',
     only: 'SIMULATION SEULEMENT', privacy: 'Les zones et commandes restent dans ce navigateur. Aucune action n’est envoyée à une pompe ou à un appareil réel.',
-    mapTitle: 'Parcelle & affectation', mapHelp: 'Zoomez sur la parcelle avant de tracer ses limites. La surface reste une estimation de démonstration.', centerMe: 'Centrer sur ma position', locating: 'Localisation…', locationDenied: 'Position indisponible ou refusée.', start: 'Dessiner une parcelle', stop: 'Annuler le tracé', undo: 'Annuler le dernier point', points: (n: number) => `${n} points`, name: 'Nom de la parcelle', crop: 'Culture', assign: 'Nœud simulé', save: 'Enregistrer la parcelle', noFarm: 'Aucune parcelle créée. Cliquez sur “Dessiner une parcelle”, puis placez au moins 3 points.', saved: 'Parcelles de simulation', removeFarm: 'Supprimer la parcelle', confirmRemoveFarm: 'Supprimer cette parcelle locale de simulation ?', area: 'Surface estimée', hectares: 'ha', selectFarm: 'Sélectionnez une parcelle',
+    mapTitle: 'Parcelle & affectation', mapHelp: 'Zoomez sur la parcelle avant de tracer ses limites. La surface reste une estimation de démonstration.', centerMe: 'Centrer sur ma position', locating: 'Localisation…', locationDenied: 'Position indisponible ou refusée.', start: 'Dessiner une parcelle', stop: 'Annuler le tracé', undo: 'Annuler le dernier point', points: (n: number) => `${n} points`, name: 'Nom de la parcelle', crop: 'Culture', assign: 'Nœud simulé', save: 'Enregistrer la parcelle', noFarm: 'Aucune parcelle créée. Cliquez sur “Dessiner une parcelle”, puis placez au moins 3 points.', saved: 'Parcelles de simulation', loadDemo: 'Charger une parcelle exemple', removeFarm: 'Supprimer la parcelle', confirmRemoveFarm: 'Supprimer cette parcelle locale de simulation ?', area: 'Surface estimée', hectares: 'ha', selectFarm: 'Sélectionnez une parcelle',
     monitoring: 'Suivi simulé', current: 'État courant du nœud associé', last: 'Dernier relevé', flow: 'Débit', volume: 'Volume aujourd’hui', temp: 'Température', signal: 'Dernier signal simulé', noSignal: 'Aucun signal pour cette unité.', suggestions: 'Suggestions opérateur', suggestionFallback: 'Aucune alerte urgente. Vérifiez la calibration et comparez la mesure avec le terrain.',
     command: 'Centre de commandes simulé', commandHelp: 'Teste l’interface et le journal seulement. Aucun message réseau ni contrôle matériel.', pump: 'Pompe', lights: 'Éclairage', camera: 'Caméra', monitor: 'Moniteur', on: 'Marche', off: 'Arrêt', capture: 'Simuler une capture', refresh: 'Simuler une lecture', mappedDataNote: 'Les mesures et signaux viennent du flux synthétique associé, pas d’une sonde réelle sur cette parcelle.', commandLog: 'Journal des commandes simulées', emptyLog: 'Aucune commande simulée pour le moment.', sent: 'Commande locale simulée', reset: 'Réinitialiser les appareils', confirmReset: 'Réinitialiser les états simulés ?', reviewed: 'Marquer comme relu', reviewDone: 'Relu', fieldName: 'Ex. Parcelle Nord', cropName: 'Ex. Agrumes', caution: 'Ne branchez pas cette vue à des sorties réelles. Toute commande réelle nécessite un autre projet, une revue de sécurité et une autorisation explicite.',
   },
   ar: {
     title: 'مساحة المحاكاة', subtitle: 'ارسم قطعة تجريبية واربط بها وحدة محاكاة واختبر واجهة المشغل.',
     only: 'محاكاة فقط', privacy: 'تبقى القطع والأوامر في هذا المتصفح. لا يتم إرسال أي أمر إلى مضخة أو جهاز حقيقي.',
-    mapTitle: 'القطعة وربط الوحدة', mapHelp: 'كبّر الخريطة قبل رسم الحدود. المساحة تقديرية للمحاكاة فقط.', centerMe: 'موقعي', locating: 'جارٍ تحديد الموقع…', locationDenied: 'الموقع غير متاح أو مرفوض.', start: 'ارسم قطعة', stop: 'إلغاء الرسم', undo: 'تراجع عن آخر نقطة', points: (n: number) => `${n} نقاط`, name: 'اسم القطعة', crop: 'المحصول', assign: 'الوحدة المحاكاة', save: 'حفظ القطعة', noFarm: 'لا توجد قطعة بعد. اضغط «ارسم قطعة» ثم ضع 3 نقاط على الأقل.', saved: 'قطع المحاكاة', removeFarm: 'حذف القطعة', confirmRemoveFarm: 'حذف هذه القطعة من محاكاة المتصفح؟', area: 'المساحة التقديرية', hectares: 'هكتار', selectFarm: 'اختر قطعة',
+    mapTitle: 'القطعة وربط الوحدة', mapHelp: 'كبّر الخريطة قبل رسم الحدود. المساحة تقديرية للمحاكاة فقط.', centerMe: 'موقعي', locating: 'جارٍ تحديد الموقع…', locationDenied: 'الموقع غير متاح أو مرفوض.', start: 'ارسم قطعة', stop: 'إلغاء الرسم', undo: 'تراجع عن آخر نقطة', points: (n: number) => `${n} نقاط`, name: 'اسم القطعة', crop: 'المحصول', assign: 'الوحدة المحاكاة', save: 'حفظ القطعة', noFarm: 'لا توجد قطعة بعد. اضغط «ارسم قطعة» ثم ضع 3 نقاط على الأقل.', saved: 'قطع المحاكاة', loadDemo: 'تحميل قطعة تجريبية', removeFarm: 'حذف القطعة', confirmRemoveFarm: 'حذف هذه القطعة من محاكاة المتصفح؟', area: 'المساحة التقديرية', hectares: 'هكتار', selectFarm: 'اختر قطعة',
     monitoring: 'المراقبة المحاكاة', current: 'حالة الوحدة المرتبطة', last: 'آخر قراءة', flow: 'التدفق', volume: 'حجم اليوم', temp: 'الحرارة', signal: 'آخر إشارة', noSignal: 'لا توجد إشارة لهذه الوحدة.', suggestions: 'اقتراحات للمشغل', suggestionFallback: 'لا يوجد تنبيه عاجل. تحقق من المعايرة وقارن القراءة مع الواقع.',
     command: 'مركز أوامر محاكى', commandHelp: 'اختبار الواجهة والسجل فقط. لا توجد رسائل شبكة أو تحكم حقيقي.', pump: 'المضخة', lights: 'الإضاءة', camera: 'الكاميرا', monitor: 'المراقبة', on: 'تشغيل', off: 'إيقاف', capture: 'محاكاة التقاط صورة', refresh: 'محاكاة قراءة جديدة', mappedDataNote: 'القراءات والإشارات من بيانات تجريبية مرتبطة بالوحدة، وليست من مستشعر فعلي في هذه القطعة.', commandLog: 'سجل الأوامر المحاكاة', emptyLog: 'لا توجد أوامر بعد.', sent: 'أمر محلي محاكى', reset: 'إعادة ضبط الأجهزة', confirmReset: 'إعادة ضبط الحالات المحاكاة؟', reviewed: 'تمت المراجعة', reviewDone: 'تمت المراجعة', fieldName: 'مثال: القطعة الشمالية', cropName: 'مثال: الحمضيات', caution: 'لا توصل هذه الواجهة بمخارج حقيقية. التحكم الحقيقي يتطلب مشروعاً منفصلاً ومراجعة سلامة وموافقة صريحة.',
   },
   dar: {
     title: 'Blassa dyal simulation', subtitle: 'Rsem parcelle démo, rbet biha unité démo, w jarrab l-interface dyal l’opérateur.',
     only: 'SIMULATION BO7DHA', privacy: 'Parcelles w commandes kaybqaw f had navigateur. Ma kaytsift 7ta commande l-pompa wla chi appareil 7a9i9i.',
-    mapTitle: 'Parcelle w rbet l-unité', mapHelp: 'Zoom 3la l-parcelle qbel ma trsem l-7doud. L-misa7a taqribiya démo.', centerMe: 'Centrer 3la blasti', locating: 'Kanqelleb…', locationDenied: 'GPS ma khdemch wla mrefoud.', start: 'Rsem parcelle', stop: 'Lghi r-rasm', undo: 'Rje3 akher point', points: (n: number) => `${n} points`, name: 'Smiya dyal parcelle', crop: 'Zer3a', assign: 'Nœud simulé', save: 'Sajjel parcelle', noFarm: 'Mazal ma kayna parcelle. Klik 3la “Rsem parcelle” w dir 3 points.', saved: 'Parcelles simulées', removeFarm: '7yed parcelle', confirmRemoveFarm: 'T7yed had parcelle men simulation f had navigateur?', area: 'Misa7a taqribiya', hectares: 'ha', selectFarm: 'Khtar parcelle',
+    mapTitle: 'Parcelle w rbet l-unité', mapHelp: 'Zoom 3la l-parcelle qbel ma trsem l-7doud. L-misa7a taqribiya démo.', centerMe: 'Centrer 3la blasti', locating: 'Kanqelleb…', locationDenied: 'GPS ma khdemch wla mrefoud.', start: 'Rsem parcelle', stop: 'Lghi r-rasm', undo: 'Rje3 akher point', points: (n: number) => `${n} points`, name: 'Smiya dyal parcelle', crop: 'Zer3a', assign: 'Nœud simulé', save: 'Sajjel parcelle', noFarm: 'Mazal ma kayna parcelle. Klik 3la “Rsem parcelle” w dir 3 points.', saved: 'Parcelles simulées', loadDemo: '7ell parcelle exemple', removeFarm: '7yed parcelle', confirmRemoveFarm: 'T7yed had parcelle men simulation f had navigateur?', area: 'Misa7a taqribiya', hectares: 'ha', selectFarm: 'Khtar parcelle',
     monitoring: 'Moraqaba simulée', current: '7alat nœud li mربوط', last: 'Akhir qiraya', flow: 'Débit', volume: 'L-ma lyoum', temp: 'S5ana', signal: 'Akhir signal', noSignal: 'Ma kayn signal l had l-unité.', suggestions: 'Iqtira7at l’opérateur', suggestionFallback: 'Ma kayn tanbih khatir. Chof calibration w qaren m3a l-waqi3.',
     command: 'Centre dyal commandes simulé', commandHelp: 'Jarrab l-interface w journal bo7dhom. Ma kayn la réseau la contrôle 7a9i9i.', pump: 'Pompa', lights: 'Daw', camera: 'Camera', monitor: 'Moniteur', on: 'Khdem', off: 'Tfi', capture: 'Simuli photo', refresh: 'Simuli qiraya jdida', mappedDataNote: 'L-qirayat w signaux men data démo dyal l-unité, machi men capteur f had l-parcelle.', commandLog: 'Journal commandes simulées', emptyLog: 'Mazal ma kayn 7ta commande.', sent: 'Commande locale simulée', reset: 'Rje3 l-appareils l-asas', confirmReset: 'Rje3 l-7alat simulées kif kanou?', reviewed: 'Tqrat', reviewDone: 'Tqrat', fieldName: 'Matal: Parcelle Nord', cropName: 'Matal: Agrumes', caution: 'Ma trebetch had l-interface b sorties 7a9iqiyin. Contrôle 7a9i9i khaso projet akhor, sécurité w permission.',
   },
@@ -161,6 +161,27 @@ export function SimulationView({ units, signals, farms, onSaveFarm, onRemoveFarm
     setSelectedFarmId(newFarm.id);
     setFarmName(''); setCropName(''); setDraft([]); setDrawing(false);
   };
+  const loadDemoFarm = () => {
+    const unit = units[0];
+    if (!unit) return;
+    const dLat = 0.0012;
+    const dLng = 0.0012;
+    const polygon: [number, number][] = [
+      [unit.lat - dLat, unit.lng - dLng],
+      [unit.lat - dLat, unit.lng + dLng],
+      [unit.lat + dLat, unit.lng + dLng],
+      [unit.lat + dLat, unit.lng - dLng],
+    ];
+    const demoFarm: FarmArea = {
+      id: `SIM-DEMO-${Date.now().toString(36).toUpperCase()}`,
+      name: 'Parcelle exemple — démo', crop: 'Culture exemple', unitId: unit.id,
+      polygon, areaHa: estimateAreaHa(polygon), createdAt: new Date().toISOString(),
+    };
+    onSaveFarm(demoFarm);
+    setSelectedFarmId(demoFarm.id);
+    setMapTarget({ lat: unit.lat, lng: unit.lng, zoom: 15 });
+  };
+
   const removeSelectedFarm = () => {
     if (!selectedFarm || !window.confirm(t.confirmRemoveFarm)) return;
     onRemoveFarm(selectedFarm.id);
@@ -276,7 +297,7 @@ export function SimulationView({ units, signals, farms, onSaveFarm, onRemoveFarm
               </div>
             </div>
           )}
-          {!drawing && farms.length === 0 && <p className="p-4 text-[14px] text-[#B9C4B4]">{t.noFarm}</p>}
+          {!drawing && farms.length === 0 && <div className="space-y-3 border-t border-[#2C5241] p-4"><p className="text-[14px] text-[#B9C4B4]">{t.noFarm}</p><button type="button" onClick={loadDemoFarm} className="min-h-[44px] rounded-xl border border-[#7BC47F]/50 bg-[#1D4933] px-4 text-[14px] font-semibold text-[#F5F0E6]"><Sprout className="me-2 inline h-4 w-4" />{t.loadDemo}</button></div>}
           {farms.length > 0 && (
             <div className="border-t border-[#2C5241] p-4">
               <div className="mb-2 flex items-center justify-between gap-2">
