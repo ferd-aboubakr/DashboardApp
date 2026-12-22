@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Activity, Map as MapIcon, ShieldCheck } from 'lucide-react';
+import { Activity, Command, Map as MapIcon, ShieldCheck } from 'lucide-react';
 import {
   getFleet,
   getInitialSnapshot,
@@ -14,6 +14,7 @@ import {
 import {
   FeedMeta,
   FeedSource,
+  FarmArea,
   FleetUnit,
   Language,
   SignalItem,
@@ -23,6 +24,7 @@ import { formatCasablancaDateTime } from './utils/format';
 import { AdminView } from './views/AdminView';
 import { CarteView } from './views/CarteView';
 import { UnitesView } from './views/UnitesView';
+import { SimulationView } from './views/SimulationView';
 
 const POLL_INTERVAL_MS = 30_000;
 const LANGUAGES: Language[] = ['fr', 'ar', 'dar'];
@@ -38,6 +40,13 @@ export default function App() {
   const [selectedUnitId, setSelectedUnitId] = useState<string>(
     initial.fleet.units[0]?.id ?? 'FN-001',
   );
+  const [farmAreas, setFarmAreas] = useState<FarmArea[]>(() => {
+    try {
+      return JSON.parse(localStorage.getItem('fn-sim-farms-v1') ?? '[]') as FarmArea[];
+    } catch {
+      return [];
+    }
+  });
   const [feedSource, setFeedSource] = useState<FeedSource>(initial.source);
   const [fetchFailed, setFetchFailed] = useState(false);
   const [lastRefreshedMs, setLastRefreshedMs] = useState<number>(Date.now());
@@ -52,6 +61,10 @@ export default function App() {
     document.documentElement.lang = lang === 'ar' ? 'ar' : 'fr';
     storeLanguage(lang);
   }, [lang]);
+
+  useEffect(() => {
+    localStorage.setItem('fn-sim-farms-v1', JSON.stringify(farmAreas));
+  }, [farmAreas]);
 
   // Poll fleet.json + signals.json every 30s; pause when tab is hidden
   const refreshFeed = useCallback(async (includeMeta = false) => {
@@ -139,6 +152,14 @@ export default function App() {
   const handleJumpToUnit = useCallback((unitId: string) => {
     setSelectedUnitId(unitId);
     setActiveTab('unites');
+  }, []);
+
+  const handleSaveFarm = useCallback((farm: FarmArea) => {
+    setFarmAreas((current) => [...current, farm]);
+  }, []);
+
+  const handleRemoveFarm = useCallback((farmId: string) => {
+    setFarmAreas((current) => current.filter((farm) => farm.id !== farmId));
   }, []);
 
   const freshnessLabel =
@@ -260,14 +281,24 @@ export default function App() {
             onSelectUnit={handleJumpToUnit}
           />
         )}
+        {activeTab === 'simulation' && (
+          <SimulationView
+            units={units}
+            signals={signals}
+            farms={farmAreas}
+            onSaveFarm={handleSaveFarm}
+            onRemoveFarm={handleRemoveFarm}
+            lang={lang}
+          />
+        )}
       </main>
 
-      {/* Fixed bottom tab bar (3 tabs, >=48px tap targets) */}
+      {/* Fixed bottom tab bar (4 tabs, >=48px tap targets) */}
       <nav
         aria-label="Primary navigation"
         className="fixed bottom-0 inset-x-0 z-50 bg-[#0F2E22]/96 backdrop-blur-md border-t border-[#2C5241] pb-safe"
       >
-        <div className="max-w-xl mx-auto grid grid-cols-3 h-[64px]">
+        <div className="max-w-2xl mx-auto grid grid-cols-4 h-[64px]">
           <button
             type="button"
             onClick={() => setActiveTab('carte')}
@@ -308,6 +339,20 @@ export default function App() {
           >
             <ShieldCheck className="w-5 h-5" />
             <span className="whitespace-nowrap">{dict.nav.admin}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setActiveTab('simulation')}
+            aria-current={activeTab === 'simulation' ? 'page' : undefined}
+            className={`min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-[13px] font-semibold transition-colors cursor-pointer ${
+              activeTab === 'simulation'
+                ? 'text-[#E8B93E]'
+                : 'text-[#B9C4B4] hover:text-[#F5F0E6]'
+            }`}
+          >
+            <Command className="w-5 h-5" />
+            <span className="whitespace-nowrap">{dict.nav.simulation}</span>
           </button>
         </div>
       </nav>

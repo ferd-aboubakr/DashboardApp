@@ -1,6 +1,16 @@
 export type Language = 'fr' | 'ar' | 'dar';
 
-export type TabId = 'carte' | 'unites' | 'admin';
+export type TabId = 'carte' | 'unites' | 'admin' | 'simulation';
+
+export interface FarmArea {
+  id: string;
+  name: string;
+  crop: string;
+  unitId: string;
+  polygon: [number, number][];
+  areaHa: number;
+  createdAt: string;
+}
 
 export type SignalType =
   | 'dry_run'

@@ -9,13 +9,15 @@ Mobile-first React (Vite + TypeScript) web app for monitoring farm irrigation pu
 - **Carte (Map View)**: Full-height Leaflet map centered on the Oriental region (`[34.3, -2.6]`, zoom 9) with **OpenStreetMap** and **Satellite** tile layer toggle, status-coded markers (green online, amber warning <24h, red pulsing critical/high <24h, grey offline), rich farm popups, and a **Ma position** geolocation button with dashed polylines and nearest-first Haversine distances.
 - **Unités (Farmer View)**: Per-unit selector buttons, today's volume readout, live flow (`L/min`), water temp (`°C`), pump `ON`/`OFF` state, today's critical/high alert banner, Recharts 48-hour flow line chart, 7-day daily litres bar chart, and **Dernier signal** card with SMS preview (`sms_fr` or `sms_dar` when Darija is selected).
 - **Admin (Fleet Overview)**: Fleet summary (`X/Y en ligne`, total litres today), clickable units table that opens the corresponding unit view, and a latest-30 signals log with severity filter buttons (`Tous`, `critical`, `high`, `medium`, `low`). Expands to a two-column layout at `>= 900px`.
+- **Sim Lab (local simulation workspace)**: Draw farm boundaries on the map, enter a demo name/crop, estimate area, and assign a synthetic unit. See its simulated readings, signal and safety-oriented operator suggestion. A remote-command mock simulates pump, lights, camera and monitor actions and stores a local-only command log. Farm areas, device states, signal review and command history persist in this browser's `localStorage` only.
+- **Safety boundary**: Sim Lab has no command API and sends no pump/valve/light/camera controls over the network. All farm polygons and assigned readings are demo-only; the assigned unit's synthetic feed is not a measurement from that drawn field. `Ma position` is the user's browser location and is not automatically a farm location.
 - **i18n**: French (`fr`, default), Arabic (`ar`, automatic `RTL` layout), and Latin-script Darija (`dar`), persisted in `localStorage`. All timestamps render in `Africa/Casablanca`.
 - **Visibility-Aware Polling**: Refetches `fleet.json` and `signals.json` every 30 seconds while the tab is visible, pauses when hidden, and keeps last known data on errors with an offline banner.
 
 ## Local Development
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
