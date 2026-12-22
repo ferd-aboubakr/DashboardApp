@@ -62,6 +62,9 @@ npm run build
 
 Deploy the generated `dist/` folder directly to any static host:
 
+- **Cloudflare Workers static assets** (current demo host): set `VITE_FEED_BASE` at build time, run `npm run build`, then `npx wrangler deploy` using `wrangler.jsonc`. The deployed app is a static asset Worker; it has no device-control or ingest API.
 - **Vercel**: Set build command `npm run build`, output directory `dist`, and configure `VITE_FEED_BASE` in Project Environment Variables.
 - **Netlify**: Set build command `npm run build`, publish directory `dist`, and configure `VITE_FEED_BASE` in Site Environment Variables.
 - **AI Studio Publish**: Configure `VITE_FEED_BASE` if pointing at an external feed, then publish the built static bundle.
+
+The `fieldnode.aferd.tech` custom domain is not yet attached; the Cloudflare account used for the current deploy did not expose the `aferd.tech` DNS zone. The `workers.dev` URL remains the accessible demo.
