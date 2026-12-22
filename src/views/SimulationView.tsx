@@ -42,25 +42,25 @@ type SimLog = { id: string; ts: string; unitId: string; device: string; command:
 
 const COPY = {
   fr: {
-    title: 'Espace de simulation', subtitle: 'Créez une parcelle de démonstration, affectez une unité simulée et testez le parcours opérateur.',
+    title: 'Sites & mise en service', subtitle: 'Définissez une parcelle, associez un nœud de suivi et consultez les signaux du site.',
     only: 'SIMULATION SEULEMENT', privacy: 'Les zones et commandes restent dans ce navigateur. Aucune action n’est envoyée à une pompe ou à un appareil réel.',
     mapTitle: 'Parcelle & affectation', mapHelp: 'Zoomez sur la parcelle avant de tracer ses limites. La surface reste une estimation de démonstration.', centerMe: 'Centrer sur ma position', locating: 'Localisation…', locationDenied: 'Position indisponible ou refusée.', start: 'Dessiner une parcelle', stop: 'Annuler le tracé', undo: 'Annuler le dernier point', points: (n: number) => `${n} points`, name: 'Nom de la parcelle', crop: 'Culture', assign: 'Nœud simulé', save: 'Enregistrer la parcelle', noFarm: 'Aucune parcelle créée. Cliquez sur “Dessiner une parcelle”, puis placez au moins 3 points.', saved: 'Parcelles de simulation', loadDemo: 'Charger une parcelle exemple', removeFarm: 'Supprimer la parcelle', confirmRemoveFarm: 'Supprimer cette parcelle locale de simulation ?', area: 'Surface estimée', hectares: 'ha', selectFarm: 'Sélectionnez une parcelle',
-    monitoring: 'Suivi simulé', current: 'État courant du nœud associé', last: 'Dernier relevé', flow: 'Débit', volume: 'Volume aujourd’hui', temp: 'Température', signal: 'Dernier signal simulé', noSignal: 'Aucun signal pour cette unité.', suggestions: 'Suggestions opérateur', suggestionFallback: 'Aucune alerte urgente. Vérifiez la calibration et comparez la mesure avec le terrain.',
-    command: 'Centre de commandes simulé', commandHelp: 'Teste l’interface et le journal seulement. Aucun message réseau ni contrôle matériel.', pump: 'Pompe', lights: 'Éclairage', camera: 'Caméra', monitor: 'Moniteur', on: 'Marche', off: 'Arrêt', capture: 'Simuler une capture', refresh: 'Simuler une lecture', mappedDataNote: 'Les mesures et signaux viennent du flux synthétique associé, pas d’une sonde réelle sur cette parcelle.', commandLog: 'Journal des commandes simulées', emptyLog: 'Aucune commande simulée pour le moment.', sent: 'Commande locale simulée', reset: 'Réinitialiser les appareils', confirmReset: 'Réinitialiser les états simulés ?', reviewed: 'Marquer comme relu', reviewDone: 'Relu', fieldName: 'Ex. Parcelle Nord', cropName: 'Ex. Agrumes', caution: 'Ne branchez pas cette vue à des sorties réelles. Toute commande réelle nécessite un autre projet, une revue de sécurité et une autorisation explicite.',
+    monitoring: 'Fiche du site', current: 'État courant du nœud associé', last: 'Dernier relevé', flow: 'Débit', volume: 'Volume aujourd’hui', temp: 'Température', signal: 'Dernier signal simulé', noSignal: 'Aucun signal pour cette unité.', suggestions: 'À vérifier par l’opérateur', suggestionFallback: 'Aucune alerte dans le flux de démonstration. Vérifiez la calibration et comparez la mesure au terrain avant toute décision.', demoAssignment: 'Affectation de démo · appareil non installé', source: 'Source d’eau', pumpModel: 'Pompe déclarée', capabilities: 'Fonctions suivies', fieldBoundaryNote: 'Position et surface indicatives; confirmer la limite avec l’exploitant.',
+    command: 'Banc de test des commandes', commandSummary: 'Ouvrir les commandes simulées', commandHelp: 'Banc local uniquement — aucun appareil ni service distant n’est connecté.', pump: 'Pompe (démo)', lights: 'Éclairage (démo)', camera: 'Caméra (démo)', monitor: 'Moniteur (démo)', on: 'Marche', off: 'Arrêt', capture: 'Simuler une capture', refresh: 'Simuler une lecture', mappedDataNote: 'Les mesures et signaux viennent du flux synthétique associé, pas d’une sonde réelle sur cette parcelle.', commandLog: 'Journal des commandes simulées', emptyLog: 'Aucune commande simulée pour le moment.', sent: 'Commande locale simulée', reset: 'Réinitialiser les appareils', confirmReset: 'Réinitialiser les états simulés ?', reviewed: 'Marquer comme relu', reviewDone: 'Relu', fieldName: 'Ex. Parcelle Nord', cropName: 'Ex. Agrumes', caution: 'Ne branchez pas cette vue à des sorties réelles. Toute commande réelle nécessite un autre projet, une revue de sécurité et une autorisation explicite.',
   },
   ar: {
-    title: 'مساحة المحاكاة', subtitle: 'ارسم قطعة تجريبية واربط بها وحدة محاكاة واختبر واجهة المشغل.',
+    title: 'المواقع والتجهيز', subtitle: 'حدد قطعة، اربط بها وحدة متابعة، وراجع إشارات الموقع.',
     only: 'محاكاة فقط', privacy: 'تبقى القطع والأوامر في هذا المتصفح. لا يتم إرسال أي أمر إلى مضخة أو جهاز حقيقي.',
     mapTitle: 'القطعة وربط الوحدة', mapHelp: 'كبّر الخريطة قبل رسم الحدود. المساحة تقديرية للمحاكاة فقط.', centerMe: 'موقعي', locating: 'جارٍ تحديد الموقع…', locationDenied: 'الموقع غير متاح أو مرفوض.', start: 'ارسم قطعة', stop: 'إلغاء الرسم', undo: 'تراجع عن آخر نقطة', points: (n: number) => `${n} نقاط`, name: 'اسم القطعة', crop: 'المحصول', assign: 'الوحدة المحاكاة', save: 'حفظ القطعة', noFarm: 'لا توجد قطعة بعد. اضغط «ارسم قطعة» ثم ضع 3 نقاط على الأقل.', saved: 'قطع المحاكاة', loadDemo: 'تحميل قطعة تجريبية', removeFarm: 'حذف القطعة', confirmRemoveFarm: 'حذف هذه القطعة من محاكاة المتصفح؟', area: 'المساحة التقديرية', hectares: 'هكتار', selectFarm: 'اختر قطعة',
-    monitoring: 'المراقبة المحاكاة', current: 'حالة الوحدة المرتبطة', last: 'آخر قراءة', flow: 'التدفق', volume: 'حجم اليوم', temp: 'الحرارة', signal: 'آخر إشارة', noSignal: 'لا توجد إشارة لهذه الوحدة.', suggestions: 'اقتراحات للمشغل', suggestionFallback: 'لا يوجد تنبيه عاجل. تحقق من المعايرة وقارن القراءة مع الواقع.',
-    command: 'مركز أوامر محاكى', commandHelp: 'اختبار الواجهة والسجل فقط. لا توجد رسائل شبكة أو تحكم حقيقي.', pump: 'المضخة', lights: 'الإضاءة', camera: 'الكاميرا', monitor: 'المراقبة', on: 'تشغيل', off: 'إيقاف', capture: 'محاكاة التقاط صورة', refresh: 'محاكاة قراءة جديدة', mappedDataNote: 'القراءات والإشارات من بيانات تجريبية مرتبطة بالوحدة، وليست من مستشعر فعلي في هذه القطعة.', commandLog: 'سجل الأوامر المحاكاة', emptyLog: 'لا توجد أوامر بعد.', sent: 'أمر محلي محاكى', reset: 'إعادة ضبط الأجهزة', confirmReset: 'إعادة ضبط الحالات المحاكاة؟', reviewed: 'تمت المراجعة', reviewDone: 'تمت المراجعة', fieldName: 'مثال: القطعة الشمالية', cropName: 'مثال: الحمضيات', caution: 'لا توصل هذه الواجهة بمخارج حقيقية. التحكم الحقيقي يتطلب مشروعاً منفصلاً ومراجعة سلامة وموافقة صريحة.',
+    monitoring: 'ملف الموقع', current: 'حالة الوحدة المرتبطة', last: 'آخر قراءة', flow: 'التدفق', volume: 'حجم اليوم', temp: 'الحرارة', signal: 'آخر إشارة تجريبية', noSignal: 'لا توجد إشارة لهذه الوحدة.', suggestions: 'مراجعة المشغل', suggestionFallback: 'لا يوجد تنبيه في بيانات العرض. تحقق من المعايرة وقارن القراءة بالواقع قبل اتخاذ قرار.', demoAssignment: 'ربط تجريبي · الجهاز غير مثبت', source: 'مصدر الماء', pumpModel: 'المضخة المسجلة', capabilities: 'القياسات المتابعة', fieldBoundaryNote: 'الموقع والمساحة تقريبيان؛ أكد الحدود مع المزارع.',
+    command: 'منضدة اختبار الأوامر', commandSummary: 'فتح الأوامر المحاكاة', commandHelp: 'اختبار محلي فقط — لا يوجد جهاز أو خدمة بعيدة متصلة.', pump: 'مضخة (تجريبي)', lights: 'إنارة (تجريبي)', camera: 'كاميرا (تجريبي)', monitor: 'مراقبة (تجريبي)', on: 'تشغيل', off: 'إيقاف', capture: 'محاكاة التقاط صورة', refresh: 'محاكاة قراءة جديدة', mappedDataNote: 'القراءات والإشارات من بيانات تجريبية مرتبطة بالوحدة، وليست من مستشعر فعلي في هذه القطعة.', commandLog: 'سجل الأوامر المحاكاة', emptyLog: 'لا توجد أوامر بعد.', sent: 'أمر محلي محاكى', reset: 'إعادة ضبط الأجهزة', confirmReset: 'إعادة ضبط الحالات المحاكاة؟', reviewed: 'تمت المراجعة', reviewDone: 'تمت المراجعة', fieldName: 'مثال: القطعة الشمالية', cropName: 'مثال: الحمضيات', caution: 'لا توصل هذه الواجهة بمخارج حقيقية. التحكم الحقيقي يتطلب مشروعاً منفصلاً ومراجعة سلامة وموافقة صريحة.',
   },
   dar: {
-    title: 'Blassa dyal simulation', subtitle: 'Rsem parcelle démo, rbet biha unité démo, w jarrab l-interface dyal l’opérateur.',
+    title: 'Sites w tajhiz', subtitle: '7edded parcelle, rbet biha unité dyal moraqaba, w raje3 signaux dyal site.',
     only: 'SIMULATION BO7DHA', privacy: 'Parcelles w commandes kaybqaw f had navigateur. Ma kaytsift 7ta commande l-pompa wla chi appareil 7a9i9i.',
     mapTitle: 'Parcelle w rbet l-unité', mapHelp: 'Zoom 3la l-parcelle qbel ma trsem l-7doud. L-misa7a taqribiya démo.', centerMe: 'Centrer 3la blasti', locating: 'Kanqelleb…', locationDenied: 'GPS ma khdemch wla mrefoud.', start: 'Rsem parcelle', stop: 'Lghi r-rasm', undo: 'Rje3 akher point', points: (n: number) => `${n} points`, name: 'Smiya dyal parcelle', crop: 'Zer3a', assign: 'Nœud simulé', save: 'Sajjel parcelle', noFarm: 'Mazal ma kayna parcelle. Klik 3la “Rsem parcelle” w dir 3 points.', saved: 'Parcelles simulées', loadDemo: '7ell parcelle exemple', removeFarm: '7yed parcelle', confirmRemoveFarm: 'T7yed had parcelle men simulation f had navigateur?', area: 'Misa7a taqribiya', hectares: 'ha', selectFarm: 'Khtar parcelle',
-    monitoring: 'Moraqaba simulée', current: '7alat nœud li mربوط', last: 'Akhir qiraya', flow: 'Débit', volume: 'L-ma lyoum', temp: 'S5ana', signal: 'Akhir signal', noSignal: 'Ma kayn signal l had l-unité.', suggestions: 'Iqtira7at l’opérateur', suggestionFallback: 'Ma kayn tanbih khatir. Chof calibration w qaren m3a l-waqi3.',
-    command: 'Centre dyal commandes simulé', commandHelp: 'Jarrab l-interface w journal bo7dhom. Ma kayn la réseau la contrôle 7a9i9i.', pump: 'Pompa', lights: 'Daw', camera: 'Camera', monitor: 'Moniteur', on: 'Khdem', off: 'Tfi', capture: 'Simuli photo', refresh: 'Simuli qiraya jdida', mappedDataNote: 'L-qirayat w signaux men data démo dyal l-unité, machi men capteur f had l-parcelle.', commandLog: 'Journal commandes simulées', emptyLog: 'Mazal ma kayn 7ta commande.', sent: 'Commande locale simulée', reset: 'Rje3 l-appareils l-asas', confirmReset: 'Rje3 l-7alat simulées kif kanou?', reviewed: 'Tqrat', reviewDone: 'Tqrat', fieldName: 'Matal: Parcelle Nord', cropName: 'Matal: Agrumes', caution: 'Ma trebetch had l-interface b sorties 7a9iqiyin. Contrôle 7a9i9i khaso projet akhor, sécurité w permission.',
+    monitoring: 'Fiche dyal l-site', current: '7alat nœud li mربوط', last: 'Akhir qiraya', flow: 'Débit', volume: 'L-ma lyoum', temp: 'S5ana', signal: 'Akhir signal démo', noSignal: 'Ma kayn signal l had l-unité.', suggestions: 'Chno yراجع l’opérateur', suggestionFallback: 'Ma kayn tanbih f data démo. Chof calibration w qaren m3a l-waqi3 qbel ay qarar.', demoAssignment: 'Rbet démo · appareil mazal ma tركبch', source: 'Masdar lma', pumpModel: 'Pompa msajla', capabilities: 'Qirayat li katetbe3', fieldBoundaryNote: 'Blassa w misa7a taqribiyin; t2kked m3a l-fellah.',
+    command: 'Banc test dyal commandes', commandSummary: '7ell commandes simulées', commandHelp: 'Test local bo7do — ma kayn 7ta appareil wla service b3id mربوط.', pump: 'Pompa (démo)', lights: 'Daw (démo)', camera: 'Camera (démo)', monitor: 'Moniteur (démo)', on: 'Khdem', off: 'Tfi', capture: 'Simuli photo', refresh: 'Simuli qiraya jdida', mappedDataNote: 'L-qirayat w signaux men data démo dyal l-unité, machi men capteur f had l-parcelle.', commandLog: 'Journal commandes simulées', emptyLog: 'Mazal ma kayn 7ta commande.', sent: 'Commande locale simulée', reset: 'Rje3 l-appareils l-asas', confirmReset: 'Rje3 l-7alat simulées kif kanou?', reviewed: 'Tqrat', reviewDone: 'Tqrat', fieldName: 'Matal: Parcelle Nord', cropName: 'Matal: Agrumes', caution: 'Ma trebetch had l-interface b sorties 7a9iqiyin. Contrôle 7a9i9i khaso projet akhor, sécurité w permission.',
   },
 } as const;
 
@@ -307,6 +307,7 @@ export function SimulationView({ units, signals, farms, onSaveFarm, onRemoveFarm
               <div className="flex flex-wrap gap-2">
                 {farms.map((farm) => <button key={farm.id} onClick={() => setSelectedFarmId(farm.id)} className={`min-h-[42px] rounded-xl border px-3 text-[14px] ${selectedFarm?.id === farm.id ? 'border-[#E8B93E] bg-[#3D3210]' : 'border-[#2C5241] bg-[#0F2E22]'}`}>{farm.name} · {farm.areaHa.toFixed(2)} {t.hectares}</button>)}
               </div>
+              <p className="mt-2 text-[12px] text-[#B9C4B4]">{t.fieldBoundaryNote}</p>
             </div>
           )}
         </section>
@@ -319,6 +320,18 @@ export function SimulationView({ units, signals, farms, onSaveFarm, onRemoveFarm
             </div>
             {selectedUnit ? (
               <>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <span className="rounded-full border border-[#E8B93E]/40 bg-[#3D3210]/70 px-2.5 py-1 text-[11px] font-semibold text-[#E8B93E]">{t.demoAssignment}</span>
+                  <span className="rounded-full border border-[#2C5241] px-2.5 py-1 text-[11px] text-[#B9C4B4]">{selectedUnit.id}</span>
+                </div>
+                <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl border border-[#2C5241] bg-[#0F2E22]/50 p-3 text-[13px]">
+                  <div><span className="block text-[11px] text-[#B9C4B4]">{t.source}</span><b>{selectedUnit.source || '—'}</b></div>
+                  <div><span className="block text-[11px] text-[#B9C4B4]">{t.pumpModel}</span><b>{selectedUnit.pump || '—'}</b></div>
+                </div>
+                <div className="mt-3">
+                  <p className="mb-1.5 text-[11px] uppercase tracking-wide text-[#B9C4B4]">{t.capabilities}</p>
+                  <div className="flex flex-wrap gap-1.5">{[t.flow, t.volume, t.temp, t.pumpModel, t.signal].map((feature) => <span key={feature} className="rounded-full bg-[#2C5241]/70 px-2.5 py-1 text-[11px] text-[#F5F0E6]">{feature}</span>)}</div>
+                </div>
                 <div className="mt-4 grid grid-cols-2 gap-2">
                   <Metric label={t.flow} value={selectedUnit.current.flow_lpm === null ? '—' : `${selectedUnit.current.flow_lpm} L/min`} icon={<Waves className="h-4 w-4" />} />
                   <Metric label={t.volume} value={selectedUnit.today_l === null ? '—' : `${formatNumber(selectedUnit.today_l)} L`} icon={<Sprout className="h-4 w-4" />} />
@@ -343,29 +356,34 @@ export function SimulationView({ units, signals, farms, onSaveFarm, onRemoveFarm
             ) : <p className="mt-4 text-[14px] text-[#B9C4B4]">{t.noFarm}</p>}
           </section>
 
-          <section className={`${textBox} p-4`}>
-            <div className="flex items-start gap-3">
-              <div className="rounded-xl bg-[#2C5241] p-2 text-[#7BC47F]"><Power className="h-5 w-5" /></div>
-              <div><h2 className="text-[19px] font-bold">{t.command}</h2><p className="mt-1 text-[13px] text-[#B9C4B4]">{t.commandHelp}</p></div>
+          <details className={`${textBox} p-4`}>
+            <summary className="flex min-h-[48px] cursor-pointer list-none items-center justify-between gap-3">
+              <div className="flex items-center gap-3">
+                <div className="rounded-xl bg-[#2C5241] p-2 text-[#B9C4B4]"><Power className="h-5 w-5" /></div>
+                <div><h2 className="text-[16px] font-bold">{t.commandSummary}</h2><p className="mt-1 text-[12px] text-[#B9C4B4]">{t.commandHelp}</p></div>
+              </div>
+              <span className="rounded-full border border-[#E8B93E]/40 px-2.5 py-1 text-[10px] font-bold text-[#E8B93E]">SIM</span>
+            </summary>
+            <div className="mt-4 border-t border-[#2C5241] pt-4">
+              <div className="mb-3 rounded-lg bg-[#3D3210]/60 px-3 py-2 text-[12px] text-[#E8B93E]">{t.caution}</div>
+              {selectedFarm ? <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                <DeviceCard icon={<Power className="h-4 w-4" />} title={t.pump} active={currentState.pump} stateLabel={currentState.pump ? t.on : t.off} buttonLabel={currentState.pump ? t.off : t.on} onToggle={() => issueSimCommand('pump', currentState.pump ? 'OFF' : 'ON', !currentState.pump)} />
+                <DeviceCard icon={<Lightbulb className="h-4 w-4" />} title={t.lights} active={currentState.lights} stateLabel={currentState.lights ? t.on : t.off} buttonLabel={currentState.lights ? t.off : t.on} onToggle={() => issueSimCommand('lights', currentState.lights ? 'OFF' : 'ON', !currentState.lights)} />
+                <DeviceCard icon={<Camera className="h-4 w-4" />} title={t.camera} active={currentState.camera} stateLabel={currentState.camera ? t.on : t.off} buttonLabel={t.capture} onToggle={() => issueSimCommand('camera', 'capture')} />
+                <DeviceCard icon={<Radio className="h-4 w-4" />} title={t.monitor} active={currentState.monitor} stateLabel={currentState.monitor ? t.on : t.off} buttonLabel={t.refresh} onToggle={() => issueSimCommand('monitor', 'refresh')} />
+              </div> : <p className="text-[14px] text-[#B9C4B4]">{t.selectFarm}</p>}
+              <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
+                <span className="text-[12px] text-[#B9C4B4]">{t.sent}: {log.length} · local log</span>
+                <button type="button" onClick={() => { if (selectedFarm && window.confirm(t.confirmReset)) setStates((all) => ({ ...all, [selectedFarm.unitId]: { pump: false, lights: false, camera: false, monitor: true } })); }} className="min-h-[40px] rounded-lg border border-[#2C5241] px-2.5 text-[12px] text-[#B9C4B4]"><RotateCcw className="me-1 inline h-3.5 w-3.5" />{t.reset}</button>
+              </div>
+              <div className="mt-4 border-t border-[#2C5241] pt-3">
+                <div className="mb-2 flex items-center gap-2"><ClipboardList className="h-4 w-4 text-[#7BC47F]" /><h3 className="text-[14px] font-bold">{t.commandLog}</h3></div>
+                {log.length === 0 ? <p className="text-[13px] text-[#B9C4B4]">{t.emptyLog}</p> : <ul className="max-h-52 space-y-2 overflow-y-auto">
+                  {log.slice(0, 8).map((entry) => <li key={entry.id} className="flex items-start justify-between gap-3 rounded-lg bg-[#0F2E22]/75 px-3 py-2 text-[13px]"><span><b>{entry.device}</b> · {entry.command} · {entry.unitId}<small className="block text-[#B9C4B4]">{t.sent}</small></span><time className="shrink-0 font-mono text-[11px] text-[#B9C4B4]">{formatCasablancaDateTime(entry.ts, lang)}</time></li>)}
+                </ul>}
+              </div>
             </div>
-            {selectedFarm ? <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2">
-              <DeviceCard icon={<Power className="h-4 w-4" />} title={t.pump} active={currentState.pump} stateLabel={currentState.pump ? t.on : t.off} buttonLabel={currentState.pump ? t.off : t.on} onToggle={() => issueSimCommand('pump', currentState.pump ? 'OFF' : 'ON', !currentState.pump)} />
-              <DeviceCard icon={<Lightbulb className="h-4 w-4" />} title={t.lights} active={currentState.lights} stateLabel={currentState.lights ? t.on : t.off} buttonLabel={currentState.lights ? t.off : t.on} onToggle={() => issueSimCommand('lights', currentState.lights ? 'OFF' : 'ON', !currentState.lights)} />
-              <DeviceCard icon={<Camera className="h-4 w-4" />} title={t.camera} active={currentState.camera} stateLabel={currentState.camera ? t.on : t.off} buttonLabel={t.capture} onToggle={() => issueSimCommand('camera', 'capture')} />
-              <DeviceCard icon={<Radio className="h-4 w-4" />} title={t.monitor} active={currentState.monitor} stateLabel={currentState.monitor ? t.on : t.off} buttonLabel={t.refresh} onToggle={() => issueSimCommand('monitor', 'refresh')} />
-            </div> : <p className="mt-4 text-[14px] text-[#B9C4B4]">{t.selectFarm}</p>}
-            <div className="mt-3 flex items-center justify-between gap-2">
-              <p className="text-[12px] text-[#B9C4B4]">{t.caution}</p>
-              <button onClick={() => { if (selectedFarm && window.confirm(t.confirmReset)) setStates((all) => ({ ...all, [selectedFarm.unitId]: { pump: false, lights: false, camera: false, monitor: true } })); }} className="min-h-[40px] shrink-0 rounded-lg border border-[#2C5241] px-2.5 text-[12px] text-[#B9C4B4]"><RotateCcw className="me-1 inline h-3.5 w-3.5" />{t.reset}</button>
-            </div>
-          </section>
-
-          <section className={`${textBox} p-4`}>
-            <div className="mb-3 flex items-center gap-2"><ClipboardList className="h-4 w-4 text-[#7BC47F]" /><h2 className="text-[16px] font-bold">{t.commandLog}</h2></div>
-            {log.length === 0 ? <p className="text-[13px] text-[#B9C4B4]">{t.emptyLog}</p> : <ul className="max-h-52 space-y-2 overflow-y-auto">
-              {log.slice(0, 8).map((entry) => <li key={entry.id} className="flex items-start justify-between gap-3 rounded-lg bg-[#0F2E22]/75 px-3 py-2 text-[13px]"><span><b>{entry.device}</b> · {entry.command} · {entry.unitId}<small className="block text-[#B9C4B4]">{t.sent}</small></span><time className="shrink-0 font-mono text-[11px] text-[#B9C4B4]">{formatCasablancaDateTime(entry.ts, lang)}</time></li>)}
-            </ul>}
-          </section>
+          </details>
         </div>
       </div>
     </section>

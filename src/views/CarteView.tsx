@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   MapContainer,
   Marker,
+  Polygon,
   Polyline,
   Popup,
   TileLayer,
@@ -14,7 +15,7 @@ import markerIcon from 'leaflet/dist/images/marker-icon.png';
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
 import { Crosshair, Layers, MapPin, ChevronRight } from 'lucide-react';
 import { Dictionary } from '../i18n';
-import { FleetUnit, Language, SignalItem } from '../types';
+import { FarmArea, FleetUnit, Language, SignalItem } from '../types';
 import {
   formatCasablancaDateTime,
   formatNumber,
@@ -40,6 +41,7 @@ type MarkerStatus = 'ok' | 'warn' | 'critical' | 'offline';
 interface CarteViewProps {
   units: FleetUnit[];
   signals: SignalItem[];
+  farmAreas: FarmArea[];
   lang: Language;
   dict: Dictionary;
   onSelectUnit: (unitId: string) => void;
@@ -121,6 +123,7 @@ function MapController({
 export function CarteView({
   units,
   signals,
+  farmAreas,
   lang,
   dict,
   onSelectUnit,
@@ -347,6 +350,32 @@ export function CarteView({
             maxZoom={19}
           />
         )}
+
+        {farmAreas.map((farm) => (
+          <Polygon
+            key={farm.id}
+            positions={farm.polygon}
+            pathOptions={{ color: '#E8B93E', weight: 3, fillColor: '#E8B93E', fillOpacity: 0.18 }}
+          >
+            <Popup minWidth={220}>
+              <div className="space-y-2 py-1 text-[#F5F0E6]">
+                <div>
+                  <div className="text-[11px] font-bold uppercase tracking-wide text-[#E8B93E]">Simulation · non installée</div>
+                  <h3 className="text-[16px] font-bold">{farm.name}</h3>
+                  <p className="text-[13px] text-[#B9C4B4]">{farm.crop} · {formatNumber(farm.areaHa, { maximumFractionDigits: 2 })} ha estimés</p>
+                  <p className="text-[12px] text-[#B9C4B4]">Nœud démo: {farm.unitId}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onSelectUnit(farm.unitId)}
+                  className="w-full min-h-[42px] rounded-lg bg-[#F5F0E6] px-3 text-[14px] font-semibold text-[#0F2E22]"
+                >
+                  {dict.map.viewUnit}
+                </button>
+              </div>
+            </Popup>
+          </Polygon>
+        ))}
 
         {userPos && (
           <>

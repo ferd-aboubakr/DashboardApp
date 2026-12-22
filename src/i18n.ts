@@ -112,7 +112,7 @@ export const DICTIONARIES: Record<Language, Dictionary> = {
       carte: 'Carte',
       unites: 'Unités',
       admin: 'Admin',
-      simulation: 'Sim Lab',
+      simulation: 'Sites',
     },
     langLabel: {
       fr: 'FR',
@@ -226,7 +226,7 @@ export const DICTIONARIES: Record<Language, Dictionary> = {
       carte: 'الخريطة',
       unites: 'الوحدات',
       admin: 'الإدارة',
-      simulation: 'محاكاة',
+      simulation: 'المواقع',
     },
     langLabel: {
       fr: 'FR',
@@ -340,7 +340,7 @@ export const DICTIONARIES: Record<Language, Dictionary> = {
       carte: 'Khariṭa',
       unites: 'L-Wa7dat',
       admin: 'Admin',
-      simulation: 'Sim Lab',
+      simulation: 'Sites',
     },
     langLabel: {
       fr: 'FR',

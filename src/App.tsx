@@ -257,6 +257,7 @@ export default function App() {
           <CarteView
             units={units}
             signals={signals}
+            farmAreas={farmAreas}
             lang={lang}
             dict={dict}
             onSelectUnit={handleJumpToUnit}
